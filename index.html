@@ -1,0 +1,333 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+.pq{font-family:'VT323',monospace;background:#FAF6EC;background-image:radial-gradient(circle,#E8DFC4 1px,transparent 1px);background-size:8px 8px;min-height:600px;color:#1A2B4D}
+.pq-header{background:#1A2B4D;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:4px solid #000820;flex-wrap:wrap;gap:8px}
+.pq-logo{font-family:'Press Start 2P',monospace;font-size:13px;color:#FFD83D;letter-spacing:1px}
+.pq-logo span{color:#FF7E6B}
+.pq-sub{font-family:'VT323',monospace;font-size:13px;color:#7FC7E8;margin-top:2px}
+.pq-count{font-family:'Press Start 2P',monospace;font-size:8px;color:#93E6A8}
+.pbtn{font-family:'Press Start 2P',monospace;font-size:9px;padding:8px 14px;border:none;cursor:pointer;letter-spacing:.5px;text-transform:uppercase;transition:transform .05s}
+.pbtn:hover{transform:translate(-1px,-1px);filter:brightness(1.05)}
+.pbtn:active{transform:translate(2px,2px)}
+.pbtn-yellow{background:#FFD83D;color:#1A2B4D;box-shadow:inset -3px -3px 0 0 #C99A00,inset 3px 3px 0 0 rgba(255,255,255,.25)}
+.pbtn-red{background:#FF7E6B;color:#FFF4E0;box-shadow:inset -3px -3px 0 0 #B53B2A,inset 3px 3px 0 0 rgba(255,255,255,.25)}
+.pbtn-cream{background:#FAF6EC;color:#1A2B4D;box-shadow:inset -3px -3px 0 0 #A89B7A,inset 3px 3px 0 0 #fff}
+.hero{background:linear-gradient(to bottom,#7FC7E8 0%,#B8A3E3 60%,#FFB67A 100%);padding:48px 20px 56px;text-align:center;border-bottom:4px solid #1A2B4D;position:relative;overflow:hidden}
+.hero h1{font-family:'Press Start 2P',monospace;font-size:clamp(18px,4vw,28px);color:#1A2B4D;line-height:1.5;text-shadow:3px 3px 0 #FFD83D}
+.hero p{font-family:'VT323',monospace;font-size:clamp(17px,2.5vw,22px);color:#1A2B4D;margin-top:20px;max-width:500px;margin-left:auto;margin-right:auto;line-height:1.4}
+.section{padding:40px 20px;max-width:1000px;margin:0 auto}
+.section-title{font-family:'Press Start 2P',monospace;font-size:16px;color:#1A2B4D;margin-bottom:8px;letter-spacing:1px}
+.section-sub{font-family:'VT323',monospace;font-size:18px;color:#7A6E5A;margin-bottom:28px}
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.tcard{border:none;padding:16px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .08s,filter .08s;font-family:'Press Start 2P',monospace}
+.tcard:hover{transform:translate(-2px,-2px);filter:brightness(1.08)}
+.tcard:active{transform:translate(3px,3px)}
+.tcard-letter{font-size:30px;line-height:1}
+.tcard-name{font-size:8px;letter-spacing:1px;text-align:center}
+.tcard-count{font-family:'VT323',monospace;font-size:14px;opacity:.85}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.rcard{background:#FAF6EC;padding:16px 18px;box-shadow:inset -3px -3px 0 0 #A89B7A,inset 3px 3px 0 0 #fff,3px 3px 0 0 #1A2B4D;display:flex;flex-direction:column;gap:8px}
+.rcard-type{display:inline-flex;align-items:center;gap:5px;background:#1A2B4D;color:#FFD83D;padding:3px 7px;font-family:'Press Start 2P',monospace;font-size:7px}
+.rcard-title{font-family:'Press Start 2P',monospace;font-size:10px;color:#1A2B4D;line-height:1.6;text-decoration:none;display:flex;gap:6px;align-items:flex-start}
+.rcard-title:hover{color:#FF7E6B}
+.rcard-desc{font-family:'VT323',monospace;font-size:17px;color:#3D2952;line-height:1.3}
+.rcard-by{font-family:'VT323',monospace;font-size:14px;color:#7A6E5A}
+.rcard-by span{color:#FF7E6B}
+.star-btn{background:#FFD83D;color:#1A2B4D;border:none;padding:3px 8px;box-shadow:inset -2px -2px 0 0 #C99A00,inset 2px 2px 0 0 rgba(255,255,255,.4);font-family:'Press Start 2P',monospace;font-size:8px;cursor:pointer}
+.star-btn:hover{filter:brightness(1.1)}
+.back-row{display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap}
+.topic-badge{padding:8px 14px;font-family:'Press Start 2P',monospace;font-size:14px;letter-spacing:1px;display:inline-flex;align-items:center;gap:10px}
+.overlay{position:absolute;inset:0;background:rgba(26,43,77,.85);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal{background:#FFF4E0;max-width:500px;width:100%;box-shadow:inset -5px -5px 0 0 #A89B7A,inset 5px 5px 0 0 #fff,6px 6px 0 0 #1A2B4D;padding:24px;max-height:80vh;overflow-y:auto}
+.modal h2{font-family:'Press Start 2P',monospace;font-size:13px;color:#1A2B4D;margin-bottom:18px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+.field label{font-family:'Press Start 2P',monospace;font-size:8px;color:#1A2B4D;letter-spacing:1px}
+.pq input,.pq select,.pq textarea{font-family:'VT323',monospace;font-size:17px;padding:8px 10px;background:#fff;border:none;box-shadow:inset 2px 2px 0 0 #A89B7A,inset -2px -2px 0 0 #fff,0 0 0 2px #1A2B4D;color:#1A2B4D;outline:none;width:100%;box-sizing:border-box}
+.pq input:focus,.pq select:focus,.pq textarea:focus{box-shadow:inset 2px 2px 0 0 #A89B7A,inset -2px -2px 0 0 #fff,0 0 0 2px #FF7E6B}
+.type-row{display:flex;gap:6px;flex-wrap:wrap}
+.type-btn{font-family:'Press Start 2P',monospace;font-size:7px;padding:7px 10px;border:none;cursor:pointer;background:#FAF6EC;color:#1A2B4D;box-shadow:inset -2px -2px 0 0 #A89B7A,inset 2px 2px 0 0 #fff;flex:1}
+.type-btn.active{background:#FFD83D;box-shadow:inset -2px -2px 0 0 #C99A00,inset 2px 2px 0 0 rgba(255,255,255,.4)}
+.result-panel{text-align:center;padding:20px 0}
+.result-panel .verdict{font-family:'Press Start 2P',monospace;font-size:14px;margin:14px 0 8px}
+.result-panel .reason{font-family:'VT323',monospace;font-size:19px;color:#3D2952;padding:0 16px;line-height:1.3}
+.result-panel .btns{display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+@keyframes pqspin{to{transform:rotate(360deg)}}
+@keyframes pqbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.spin{animation:pqspin 1.2s linear infinite}
+.bob{animation:pqbob 3s ease-in-out infinite}
+.footer{background:#1A2B4D;color:#FAF6EC;padding:28px 20px;text-align:center;border-top:4px solid #000820}
+.footer .tag{font-family:'Press Start 2P',monospace;font-size:9px;color:#FFD83D;letter-spacing:1px}
+.footer .sub{font-family:'VT323',monospace;font-size:15px;color:#7FC7E8;margin-top:8px}
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Polymath Quest — community learning resource library</h2>
+
+<div class="pq" id="pq-root">
+
+<div class="pq-header">
+  <div>
+    <div class="pq-logo">POLYMATH<span>.QUEST</span></div>
+    <div class="pq-sub">a library, by curious people, for curious people</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px">
+    <div class="pq-count" id="hdr-count">-- RESOURCES</div>
+    <button class="pbtn pbtn-yellow" onclick="openSubmit(null)">+ ADD</button>
+  </div>
+</div>
+
+<div id="view-home">
+  <div class="hero">
+    <div class="bob" style="font-size:40px;margin-bottom:16px">☀</div>
+    <h1>LEARN<br>EVERYTHING.</h1>
+    <p>Community picks of the best learning resources. Found something that taught you well? <strong>Pass it on.</strong></p>
+    <button class="pbtn pbtn-red" style="margin-top:28px;font-size:10px;padding:12px 22px" onclick="document.getElementById('topics-section').scrollIntoView({behavior:'smooth'})">START EXPLORING ↓</button>
+  </div>
+
+  <div class="section" id="topics-section">
+    <div class="section-title">PICK YOUR QUEST</div>
+    <div class="section-sub">a curated stash for every domain</div>
+    <div class="topic-grid" id="topic-grid"></div>
+  </div>
+</div>
+
+<div id="view-topic" style="display:none">
+  <div class="section">
+    <div class="back-row">
+      <button class="pbtn pbtn-cream" onclick="showHome()">← BACK</button>
+      <div id="topic-badge" class="topic-badge"></div>
+      <div style="flex:1"></div>
+      <button class="pbtn pbtn-yellow" onclick="openSubmit(currentTopic?.id)">+ ADD ONE</button>
+    </div>
+    <div class="res-grid" id="res-grid"></div>
+  </div>
+</div>
+
+<div class="footer">
+  <div class="tag">★ EVERY EXPERT WAS A BEGINNER ★</div>
+  <div class="sub">polymath.quest · made for the perpetually curious</div>
+</div>
+
+<div id="modal-wrap" style="display:none;position:relative">
+  <div class="overlay" onclick="closeModal(event)">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <h2>ADD A RESOURCE</h2>
+        <button onclick="closeModal()" style="background:transparent;border:none;cursor:pointer;font-family:'Press Start 2P',monospace;font-size:12px;color:#1A2B4D">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+const TOPICS=[
+  {id:'electronics',name:'ELECTRONICS',letter:'E',bg:'#FFD83D',shadow:'#C99A00',color:'#1A2B4D'},
+  {id:'philosophy',name:'PHILOSOPHY',letter:'Φ',bg:'#B8A3E3',shadow:'#6E58A3',color:'#1A2B4D'},
+  {id:'mathematics',name:'MATHEMATICS',letter:'∑',bg:'#7FC7E8',shadow:'#3F87A8',color:'#1A2B4D'},
+  {id:'music',name:'MUSIC',letter:'♪',bg:'#FF7E6B',shadow:'#B53B2A',color:'#FFF4E0'},
+  {id:'programming',name:'PROGRAMMING',letter:'<>',bg:'#1A2B4D',shadow:'#000820',color:'#FAF6EC'},
+  {id:'astronomy',name:'ASTRONOMY',letter:'★',bg:'#3D2952',shadow:'#1A0E29',color:'#FFD83D'},
+  {id:'biology',name:'BIOLOGY',letter:'✿',bg:'#93E6A8',shadow:'#3F9F58',color:'#1A2B4D'},
+  {id:'art',name:'ART',letter:'◐',bg:'#FFB67A',shadow:'#B5642A',color:'#1A2B4D'},
+  {id:'writing',name:'WRITING',letter:'✎',bg:'#FAF6EC',shadow:'#A89B7A',color:'#3D2952'},
+  {id:'languages',name:'LANGUAGES',letter:'あ',bg:'#FF7E6B',shadow:'#B53B2A',color:'#FFF4E0'},
+  {id:'psychology',name:'PSYCHOLOGY',letter:'Ψ',bg:'#B8A3E3',shadow:'#6E58A3',color:'#1A2B4D'},
+  {id:'physics',name:'PHYSICS',letter:'⚛',bg:'#7FC7E8',shadow:'#3F87A8',color:'#1A2B4D'},
+];
+const RESOURCE_TYPES=['video','article','website','book'];
+const SEED=[
+  {id:'s1',topic:'electronics',title:'Ben Eater – Build an 8-bit computer',url:'https://eater.net/8bit',desc:'Legendary breadboard series. Solder, blink, understand.',type:'video',submittedBy:'circuit_witch',stars:42,status:'approved'},
+  {id:'s2',topic:'electronics',title:'All About Circuits Textbook',url:'https://www.allaboutcircuits.com/textbook/',desc:'Free, deep, the canon for hobbyist EE.',type:'website',submittedBy:'voltmaster',stars:28,status:'approved'},
+  {id:'s3',topic:'philosophy',title:'Philosophize This! Podcast',url:'https://www.philosophizethis.org/',desc:'Stephen West makes every philosopher feel like a friend.',type:'website',submittedBy:'cave_dweller',stars:51,status:'approved'},
+  {id:'s4',topic:'mathematics',title:'3Blue1Brown – Essence of Linear Algebra',url:'https://www.3blue1brown.com/topics/linear-algebra',desc:'You will SEE the math. Cannot recommend enough.',type:'video',submittedBy:'pi_pilgrim',stars:89,status:'approved'},
+  {id:'s5',topic:'music',title:'Adam Neely on YouTube',url:'https://www.youtube.com/@AdamNeely',desc:'Music theory but the cool, curious version.',type:'video',submittedBy:'bass_clef',stars:36,status:'approved'},
+  {id:'s6',topic:'programming',title:'CS50 by Harvard',url:'https://cs50.harvard.edu/',desc:'The intro course everyone wishes they had first.',type:'video',submittedBy:'malloc_wizard',stars:67,status:'approved'},
+  {id:'s7',topic:'astronomy',title:'Stellarium (free planetarium)',url:'https://stellarium.org/',desc:'Point at the sky tonight. Learn what you see.',type:'website',submittedBy:'star_walker',stars:22,status:'approved'},
+  {id:'s8',topic:'biology',title:'Crash Course Biology',url:'https://www.youtube.com/playlist?list=PL3EED4C1D684D3ADF',desc:'Hank Green at full speed. Cells to ecosystems.',type:'video',submittedBy:'mitochondria_fan',stars:31,status:'approved'},
+  {id:'s9',topic:'art',title:'DrawABox',url:'https://drawabox.com/',desc:'Free curriculum. The boxes feel pointless until they don\'t.',type:'website',submittedBy:'pencil_pusher',stars:44,status:'approved'},
+  {id:'s10',topic:'writing',title:'On Writing Well – Zinsser',url:'https://www.harpercollins.com/products/on-writing-well-william-zinsser',desc:'Cut every other word. Then cut more.',type:'book',submittedBy:'verbose_no_more',stars:38,status:'approved'},
+  {id:'s11',topic:'languages',title:'Anki',url:'https://apps.ankiweb.net/',desc:'Spaced repetition flashcards. The boring tool that actually works.',type:'website',submittedBy:'memorywalker',stars:55,status:'approved'},
+  {id:'s12',topic:'psychology',title:'Thinking, Fast and Slow',url:'https://us.macmillan.com/books/9780374533557/thinkingfastandslow',desc:'Kahneman on how your brain lies to you.',type:'book',submittedBy:'system_two',stars:73,status:'approved'},
+  {id:'s13',topic:'physics',title:'Feynman Lectures (free online)',url:'https://www.feynmanlectures.caltech.edu/',desc:'The complete lectures. Free. Yes really.',type:'website',submittedBy:'curious_character',stars:92,status:'approved'},
+];
+
+let resources=[];
+let currentTopic=null;
+let modalOpen=false;
+let submitTopic=null;
+
+async function loadResources(){
+  try{
+    const s=await window.storage.get('pq:res');
+    resources=s?.value?JSON.parse(s.value):SEED;
+  }catch(e){resources=SEED;}
+  try{await window.storage.set('pq:res',JSON.stringify(resources));}catch(e){}
+  renderAll();
+}
+
+async function saveResources(){
+  try{await window.storage.set('pq:res',JSON.stringify(resources));}catch(e){}
+}
+
+function renderAll(){
+  document.getElementById('hdr-count').textContent=resources.length+' RESOURCES';
+  renderTopicGrid();
+  if(currentTopic) renderTopicView();
+}
+
+function renderTopicGrid(){
+  const g=document.getElementById('topic-grid');
+  g.innerHTML='';
+  TOPICS.forEach(t=>{
+    const count=resources.filter(r=>r.topic===t.id&&r.status!=='rejected').length;
+    const btn=document.createElement('button');
+    btn.className='tcard';
+    btn.style.cssText=`background:${t.bg};color:${t.color};box-shadow:inset -5px -5px 0 0 ${t.shadow},inset 5px 5px 0 0 rgba(255,255,255,.3),5px 5px 0 0 #1A2B4D`;
+    btn.innerHTML=`<div class="tcard-letter">${t.letter}</div><div class="tcard-name">${t.name}</div><div class="tcard-count">${count} ${count===1?'RESOURCE':'RESOURCES'}</div>`;
+    btn.onclick=()=>showTopic(t);
+    g.appendChild(btn);
+  });
+}
+
+function renderTopicView(){
+  const list=resources.filter(r=>r.topic===currentTopic.id&&r.status!=='rejected').sort((a,b)=>b.stars-a.stars);
+  const b=document.getElementById('topic-badge');
+  b.textContent=currentTopic.letter+' '+currentTopic.name;
+  b.style.cssText=`background:${currentTopic.bg};color:${currentTopic.color};box-shadow:inset -3px -3px 0 0 ${currentTopic.shadow},inset 3px 3px 0 0 rgba(255,255,255,.3)`;
+  const g=document.getElementById('res-grid');
+  g.innerHTML='';
+  if(!list.length){
+    g.innerHTML=`<div style="font-family:'VT323',monospace;font-size:20px;color:#7A6E5A;padding:40px 0;text-align:center;grid-column:1/-1">No resources yet. Be the first to drop one.</div>`;
+    return;
+  }
+  list.forEach(r=>{
+    const d=document.createElement('div');
+    d.className='rcard';
+    d.innerHTML=`
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <div class="rcard-type">${r.type.toUpperCase()}</div>
+        <button class="star-btn" data-id="${r.id}">★ ${r.stars}</button>
+      </div>
+      <a class="rcard-title" href="${r.url}" target="_blank" rel="noopener noreferrer"><span style="flex:1">${r.title}</span><span>↗</span></a>
+      <div class="rcard-desc">${r.desc}</div>
+      <div class="rcard-by">submitted by <span>@${r.submittedBy}</span></div>`;
+    d.querySelector('.star-btn').onclick=(e)=>{
+      const id=e.currentTarget.dataset.id;
+      resources=resources.map(x=>x.id===id?{...x,stars:x.stars+1}:x);
+      saveResources();renderTopicView();
+    };
+    g.appendChild(d);
+  });
+}
+
+function showHome(){
+  currentTopic=null;
+  document.getElementById('view-home').style.display='';
+  document.getElementById('view-topic').style.display='none';
+  renderTopicGrid();
+}
+
+function showTopic(t){
+  currentTopic=t;
+  document.getElementById('view-home').style.display='none';
+  document.getElementById('view-topic').style.display='';
+  renderTopicView();
+}
+
+function closeModal(e){
+  if(e&&e.target!==document.getElementById('modal-wrap').querySelector('.overlay'))return;
+  document.getElementById('modal-wrap').style.display='none';
+  renderAll();
+}
+
+function openSubmit(topicId){
+  submitTopic=topicId||currentTopic?.id||'electronics';
+  document.getElementById('modal-wrap').style.display='block';
+  renderForm();
+  document.getElementById('modal-wrap').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+let formType='website';
+
+function renderForm(){
+  const mb=document.getElementById('modal-body');
+  mb.innerHTML=`
+    <div class="field"><label>TOPIC</label>
+      <select id="f-topic">${TOPICS.map(t=>`<option value="${t.id}"${t.id===submitTopic?' selected':''}>${t.name}</option>`).join('')}</select>
+    </div>
+    <div class="field"><label>TYPE</label>
+      <div class="type-row">${RESOURCE_TYPES.map(t=>`<button class="type-btn${t===formType?' active':''}" onclick="setType('${t}')">${t.toUpperCase()}</button>`).join('')}</div>
+    </div>
+    <div class="field"><label>TITLE</label><input id="f-title" placeholder="What's it called?"></div>
+    <div class="field"><label>URL</label><input id="f-url" placeholder="https://..."></div>
+    <div class="field"><label>WHY IT'S GOOD</label><textarea id="f-desc" rows="3" placeholder="One sentence pitch..."></textarea></div>
+    <div style="display:flex;gap:8px;margin-top:14px">
+      <button class="pbtn pbtn-red" onclick="submitForm()">✦ SUBMIT</button>
+      <button class="pbtn pbtn-cream" onclick="document.getElementById('modal-wrap').style.display='none';renderAll()">CANCEL</button>
+    </div>
+    <div style="font-family:'VT323',monospace;font-size:14px;color:#7A6E5A;margin-top:8px">An AI moderator will check your submission.</div>`;
+}
+
+function setType(t){formType=t;renderForm();}
+
+async function submitForm(){
+  const topic=document.getElementById('f-topic').value;
+  const title=document.getElementById('f-title').value.trim();
+  const url=document.getElementById('f-url').value.trim();
+  const desc=document.getElementById('f-desc').value.trim();
+  if(!title||!url){alert('Title and URL are required.');return;}
+  document.getElementById('modal-body').innerHTML=`
+    <div style="text-align:center;padding:32px 0">
+      <div class="spin" style="display:inline-block;font-size:36px">⟳</div>
+      <div style="font-family:'Press Start 2P',monospace;font-size:10px;margin-top:16px;color:#1A2B4D">AI MODERATOR CHECKING...</div>
+      <div style="font-family:'VT323',monospace;font-size:17px;color:#7A6E5A;margin-top:6px">consulting the oracle</div>
+    </div>`;
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',max_tokens:200,
+        messages:[{role:'user',content:`You are a moderator for a community learning-resource site. Decide if this submission is a genuine learning resource for the stated topic, or spam/troll/off-topic/malicious.\n\nTopic: ${topic}\nTitle: ${title}\nURL: ${url}\nDescription: ${desc}\n\nRespond with ONLY a JSON object, no other text, no markdown fences:\n{"verdict":"approved"|"rejected"|"review","reason":"one short sentence, max 12 words"}\n\nRules:\n- "approved" = clearly a genuine learning resource for the topic\n- "rejected" = obvious spam, troll, off-topic, NSFW, malicious, or gibberish\n- "review" = unclear, low-quality but not obviously bad\n- Be optimistic by default.`}]
+      })
+    });
+    const data=await resp.json();
+    const text=data.content?.map(b=>b.text||'').join('').trim()||'';
+    const parsed=JSON.parse(text.replace(/```json|```/g,'').trim());
+    const verdict=parsed.verdict;
+    const reason=parsed.reason||'';
+    if(verdict==='approved'||verdict==='review'){
+      resources=[{id:'u'+Date.now(),topic,title,url,desc,type:formType,submittedBy:'you',stars:verdict==='approved'?1:0,status:verdict},...resources];
+      saveResources();
+    }
+    document.getElementById('modal-body').innerHTML=`
+      <div class="result-panel">
+        <div style="font-size:36px">${verdict==='approved'?'✔':verdict==='review'?'✦':'✖'}</div>
+        <div class="verdict" style="color:${verdict==='approved'?'#3F9F58':verdict==='review'?'#B5642A':'#B53B2A'}">${verdict==='approved'?'APPROVED!':verdict==='review'?'QUEUED FOR REVIEW':'NOT THIS ONE'}</div>
+        <div class="reason">${reason}</div>
+        <div class="btns">
+          <button class="pbtn ${verdict==='approved'?'pbtn-yellow':verdict==='review'?'pbtn-yellow':'pbtn-red'}" onclick="document.getElementById('modal-wrap').style.display='none';renderAll()">${verdict==='rejected'?'':'NICE'||'OK'}</button>
+          ${verdict!=='review'?`<button class="pbtn pbtn-cream" onclick="openSubmit('${topic}')">ADD ANOTHER</button>`:''}
+        </div>
+      </div>`;
+  }catch(err){
+    document.getElementById('modal-body').innerHTML=`
+      <div class="result-panel">
+        <div style="font-size:32px">⚠</div>
+        <div class="verdict" style="color:#B5642A">COULD NOT REACH ORACLE</div>
+        <div class="reason">Adding anyway — please review manually.</div>
+        <div class="btns">
+          <button class="pbtn pbtn-cream" onclick="document.getElementById('modal-wrap').style.display='none';renderAll()">CLOSE</button>
+        </div>
+      </div>`;
+    resources=[{id:'u'+Date.now(),topic:document.getElementById('f-topic')?.value||'electronics',title,url,desc,type:formType,submittedBy:'you',stars:0,status:'review'},...resources];
+    saveResources();
+  }
+}
+
+loadResources();
+</script>
